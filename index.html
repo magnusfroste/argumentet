@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Argumentet – argumenterande text och retorik</title>
+  <meta name="description" content="Träna argumenterande text: skriv en skarp tes, bygg en debattartikel, sortera ethos, logos och pathos, hitta felen i argument och känn igen härskartekniker.">
+  <meta name="skolappar:version" content="1.1.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#29405f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: the stations -->
+    <section class="screen" id="home">
+      <h1>Argumentet</h1>
+      <p class="lead">Tes, argument, motargument – och knepen som används för att vinna en debatt. Träna på att övertyga, och på att genomskåda andra som försöker.</p>
+      <div class="stations">
+        <button class="station" data-go="tes" type="button"><span class="glyph" aria-hidden="true">!</span><b>Skarp tes</b><small>tes, fakta eller bara luddigt?</small><i id="star-tes"></i></button>
+        <button class="station" data-go="build" type="button"><span class="glyph" aria-hidden="true">≡</span><b>Bygg texten</b><small>lägg debattartikelns delar i ordning</small><i id="star-build"></i></button>
+        <button class="station" data-go="elp" type="button"><span class="glyph" aria-hidden="true">△</span><b>Ethos, logos, pathos</b><small>hur försöker texten övertyga?</small><i id="star-elp"></i></button>
+        <button class="station" data-go="flaw" type="button"><span class="glyph" aria-hidden="true">⌕</span><b>Granskaren</b><small>hitta felet i argumentet</small><i id="star-flaw"></i></button>
+        <button class="station" data-go="harsk" type="button"><span class="glyph" aria-hidden="true">❝</span><b>Debattchatten</b><small>sakligt – eller en härskarteknik?</small><i id="star-harsk"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="glyph" aria-hidden="true">✓</span><b>Slutquiz</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row">
+        <button class="secondary" data-go="guide" type="button">Så funkar en debattext</button>
+        <button class="ghost" data-go="teacher" type="button">För läraren</button>
+      </div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- The worked example: an annotated debate article and the words -->
+    <section class="screen" id="guide" hidden>
+      <h2>Så funkar en debattext</h2>
+      <div class="card">
+        <h3>Ett exempel, del för del</h3>
+        <ol class="example" id="guide-example"></ol>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Tre sätt att övertyga</h3><ul class="plain" id="guide-elp"></ul><p class="small">Aristoteles beskrev dem i sin retorik. En bra text använder ofta alla tre.</p></div>
+        <div class="card"><h3>Fem fel att granska</h3><ul class="plain" id="guide-flaw"></ul></div>
+        <div class="card"><h3>Härskartekniker</h3><ul class="plain" id="guide-harsk"></ul><p class="small">Socialpsykologen Berit Ås beskrev de fem teknikerna. De används för att trycka ner någon – inte för att vinna i sak.</p></div>
+      </div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="teacher" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Det här tränar appen (Lgr22, svenska 7–9)</h3>
+        <ul class="plain">
+          <li><b>SV.7-9.3.5</b> Sakprosatexter för ungdomar och vuxna. Beskrivande, förklarande, utredande, instruerande och argumenterande texter. Texternas syfte, innehåll, uppbyggnad och språkliga drag. Kombinationer av olika texttyper.</li>
+          <li><b>SV.7-9.1.4</b> Gemensamt och enskilt skrivande. Strategier för att skriva olika typer av texter med anpassning till deras uppbyggnad och språkliga drag. Skapande av texter där ord, bild och ljud samspelar.</li>
+          <li><b>SV.7-9.2.1</b> Olika former av samtal. Att delta aktivt, uttrycka känslor, tankar och kunskaper, lyssna, ställa frågor och föra resonemang, samt formulera och bemöta argument.</li>
+          <li><b>SV.7-9.4.3</b> Skillnader i språkanvändning beroende på syfte, mottagare och sammanhang. Språkets betydelse för att utöva inflytande.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol class="plain">
+          <li>Gå igenom "Så funkar en debattext" tillsammans på tavlan, och låt sedan alla göra "Skarp tes" och "Bygg texten" (15 min).</li>
+          <li>I par: "Ethos, logos, pathos" och "Granskaren" – varje par letar sedan ett exempel på samma knep i en riktig debattartikel eller reklam.</li>
+          <li>Avsluta med "Debattchatten" och ett samtal: hur bemöter man en härskarteknik? Skriv sedan en egen debattext med tes, två argument och ett bemött motargument.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Om appen</h3>
+        <p>Varje station börjar med regeln på en rad och ett genomgånget exempel. Sedan kommer en kort omgång på 4–8 uppgifter som dras slumpvis; "Ledtråd" visar hur man kan tänka utan att avslöja svaret. Ett fel ger en förklaring av just det misstaget, och uppgiften kommer tillbaka senare i omgången. En station är klar vid 80 % rätt på första försöket, och resultatet avslutas med en fråga att diskutera i klassen. Slutquizets två sista frågor kombinerar flera begrepp. Appen tar inte ställning i debattämnena – exemplen finns på båda sidor. Inget sparas utanför enheten.</p>
+      </div>
+    </section>
+
+    <!-- Sorting stations: app.js builds their insides (card, boxes, explanation, result) -->
+    <section class="screen sorter" id="tes" hidden>
+      <h2>Skarp tes <span class="count" id="tes-count"></span></h2>
+      <p class="task">Är meningen en tes? Dra den till rätt låda – eller tryck på lådan.</p>
+    </section>
+
+    <section class="screen" id="build" hidden>
+      <h2>Bygg texten <span class="count" id="build-count"></span></h2>
+      <p class="task" id="build-task">Tryck på delarna i den ordning de ska stå. Tryck på en ifylld ruta för att ta tillbaka den.</p>
+      <div class="intro" id="build-intro" hidden></div>
+      <div class="play" id="build-play">
+        <ol class="pips" id="build-pips" aria-hidden="true"></ol>
+        <p class="topic">Ämne: <b id="build-topic"></b></p>
+        <ol class="slots" id="build-slots"></ol>
+        <div class="tray" id="build-tray" aria-label="Delar att placera"></div>
+        <button class="primary keep" id="build-next" type="button" hidden>Nästa text</button>
+        <p class="feedback" id="build-fb" aria-live="assertive"></p>
+      </div>
+      <div class="result" id="build-result"></div>
+    </section>
+
+    <section class="screen sorter" id="elp" hidden>
+      <h2>Ethos, logos, pathos <span class="count" id="elp-count"></span></h2>
+      <p class="task">Hur försöker meningen övertyga? Dra den till ett hörn av triangeln – eller tryck på hörnet.</p>
+    </section>
+
+    <section class="screen sorter" id="flaw" hidden>
+      <h2>Granskaren <span class="count" id="flaw-count"></span></h2>
+      <p class="task">Vad är felet i argumentet? Alla har inte ett fel – en del håller.</p>
+    </section>
+
+    <section class="screen sorter" id="harsk" hidden>
+      <h2>Debattchatten <span class="count" id="harsk-count"></span></h2>
+      <p class="task">Elevrådet planerar en skolfest. Är inlägget sakligt – eller en härskarteknik?</p>
+    </section>
+
+    <!-- The quiz: core.js fills it from BANK in content.js -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutquiz <span class="count" id="q-count"></span></h2>
+      <ol class="pips" id="q-pips" aria-hidden="true"></ol>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
